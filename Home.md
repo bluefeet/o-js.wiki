@@ -1,3 +1,5 @@
+Documentation of the o.js JavaScript library.
+
 # Constructor
 
 ```javascript
