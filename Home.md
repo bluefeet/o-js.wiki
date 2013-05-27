@@ -8,6 +8,9 @@ var Person = new o.Constructor({
         firstName: { type:o.nonEmptyStringType, required:true },
         lastName: { type:o.nonEmptyStringType, required:true },
         age: { type:new o.AllType([ o.positiveType, o.integerType ]), required:true }
+    },
+    methods: {
+        fullName: function () { return this.firstName() + ' ' + this.lastName() }
     }
 });
 
@@ -16,4 +19,6 @@ var bilbo = new Person({
     lastName: 'Baggins',
     age: 111
 });
+
+console.log( bilbo.fullName() ); // Bilbo Baggins
 ```
