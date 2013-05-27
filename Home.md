@@ -1,6 +1,6 @@
 Documentation of the o.js JavaScript library.
 
-# Constructor
+## Constructor
 
 ```javascript
 var Person = new o.Constructor({
