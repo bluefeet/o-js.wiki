@@ -37,25 +37,7 @@ var animal = new o.Trait({
 });
 ```
 
-## Arguments
 
-### traits
-
-### attributes
-
-### methods
-
-### around
-
-### before
-
-### after
-
-## Methods
-
-### install
-
-### setFromArgs
 
 # Attribute
 
