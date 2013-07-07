@@ -1,6 +1,5 @@
 Documentation of the o.js JavaScript library.
 
-<a name="Constructor"></a>
 # Constructor
 
 ```javascript
