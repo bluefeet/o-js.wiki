@@ -1,3 +1,9 @@
+    object = new o.Attribute( arguments );
+
+```javascript
+var 
+```
+
 # Arguments
 
 ## key
@@ -57,3 +63,5 @@
 ## setValueFromArgs
 
 ## install
+
+## rebuilt
