@@ -2,7 +2,7 @@
 
 Many type objects are already defined for all of the built-in JavaScript types.  Below is the list of the types that are currently available.  These type objects are all instances of the [o.Type](o.Type) constructor.
 
-```none
+```text
 undefined
 defined
     null
@@ -25,6 +25,14 @@ defined
         array
         regExp
         date
+```
+
+To use these type objects just prefix them with `o.` and suffix them with `Type`, so `integer` becomes `o.integerType`.  For example:
+
+```javascript
+var Person = new o.Constructor({
+    age: { type: o.integerType }
+});
 ```
 
 # Constructors
