@@ -66,7 +66,7 @@ if (numOrStrType.check('a')) console.log('"a" is a num or str');
 if (!numOrStrType.check(null)) console.log('null is not a num or str');
 ```
 
-This type constructor creates a type that verifies that the passed in value passes at least one of the types in `<typeArray>`.
+This type constructor creates a type that verifies that the passed in value passes at least one of the types in `<typesArray>`.
 
 ## AllType
 
