@@ -1,3 +1,7 @@
+```javascript
+var 
+```
+
 # Arguments
 
 ## validate
