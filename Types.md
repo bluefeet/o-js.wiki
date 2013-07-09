@@ -1,27 +1,31 @@
 # Objects
 
-* undefined
-* defined
-    * null
-    * boolean
-        * booleanPrimitive
-        * booleanObject
-    * string
-        * stringPrimitive
-        * stringObject
-        * nonEmptyString
-    * number
-        * numberPrimitive
-        * numberObject
-        * integer
-        * positive
-        * negative
-        * nonZero
-    * object
-        * function
-        * array
-        * regExp
-        * date
+Many type objects are already defined for all of the built-in JavaScript types.  Below is the list of the types that are currently available.  These type objects are all instances of the [o.Type](o.Type) constructor.
+
+```none
+undefined
+defined
+    null
+    boolean
+        booleanPrimitive
+        booleanObject
+    string
+        stringPrimitive
+        stringObject
+        nonEmptyString
+    number
+        numberPrimitive
+        numberObject
+        integer
+        positive
+        negative
+        nonZero
+    object
+        function
+        array
+        regExp
+        date
+```
 
 # Constructors
 
