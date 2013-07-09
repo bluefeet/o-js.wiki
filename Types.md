@@ -31,7 +31,9 @@ To use these type objects just prefix them with `o.` and suffix them with `Type`
 
 ```javascript
 var Person = new o.Constructor({
-    age: { type: o.integerType }
+    attributes: {
+        age: { type: o.integerType }
+    }
 });
 ```
 
