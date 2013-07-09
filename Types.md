@@ -48,3 +48,7 @@
 ## ObjectOfType
 
 ## PatternType
+
+```javascript
+var nameType = new o.PatternType(/^[A-Z][a-z]+$/);
+```
