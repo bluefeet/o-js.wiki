@@ -46,3 +46,5 @@
 ## ArrayOfType
 
 ## ObjectOfType
+
+## PatternType
