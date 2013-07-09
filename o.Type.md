@@ -10,4 +10,14 @@
 
 # Methods
 
+## check
+
+## validate
+
+## coerce
+
+## coerceOnly
+
+## error
+
 ## subtype
