@@ -1,4 +1,4 @@
-# Type Objects
+# Objects
 
 * undefined
 * defined
@@ -23,7 +23,7 @@
         * regExp
         * date
 
-# Type Constructors
+# Constructors
 
 ## EqualType
 
