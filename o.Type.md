@@ -27,6 +27,20 @@
 
 ## Type
 
+### Arguments
+
+#### validate
+
+#### message
+
+#### coerce
+
+#### parent
+
+### Methods
+
+#### subtype
+
 ## EqualType
 
 ## AnyType
