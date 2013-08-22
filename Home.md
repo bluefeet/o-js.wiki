@@ -1,4 +1,4 @@
-- [o.Constructor](o.Constructor)
+- [o.Constructor](wiki/o.Constructor)
 - [o.Trait](o.Trait)
 - [o.Attribute](o.Attribute)
 - [Types](Types)
