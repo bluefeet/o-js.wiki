@@ -120,6 +120,20 @@ Creates a type that validates that the value is `typeof` `<typeofString>`.  This
 
 ## InstanceOfType
 
+    <type> = new o.InstanceOfType( <constructor>, [<arguments>] );
+
+```js
+var Dog = function (name) { this.name=name };
+var Cat = function (name) { this.name=name };
+var fido = new Dog('Fido');
+var whiskers = new Cat('Whiskers');
+var isDogType = new o.instanceOfType( Dog );
+if (isDogType.check(fido)) console.log('fido is a dog');
+if (!isDogType.checl(whiskers)) console.log('whiskers is not a dog');
+```
+
+Creates a type that validates that the value is an `instanceof` the `<constructor>` function.  Many of the pre-defined types are created using this, such as `o.stringObjectType` and `o.arrayType`.
+
 ## DuckType
 
 ## ArrayOfType
