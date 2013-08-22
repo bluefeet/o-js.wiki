@@ -70,11 +70,33 @@ This type constructor creates a type that verifies that the passed in value pass
 
 ## AllType
 
+    <type> = new o.AllType( <typesArray>, [<arguments>] );
+
+Similar to `o.AnyType`, this type constructor verifies that the passed in value passes every single one of the types in `<typesArray>`.
+
 ## NoneType
+
+    <type> = new o.NoneType( <typesArray>, [<arguments>] );
+
+This is the opposite of `o.AllType` in that value must not pass any of the types in `<typesArray>`.
 
 ## NotType
 
+    <type> = new o.NotType( <type>, [<arguments>] );
+
+```js
+var notNullType = new o.NotType( o.nullType );
+var foo = null;
+if (!notNullType.check(null)) console.log('null is not not null');
+if (notNullType.check(1)) console.log('1 is not null');
+```
+
+This inverts the give `<type>`'s validation, causing it to return true if it would have returned false, and
+false if it would have returned true.
+
 ## EnumType
+
+    <type> = new
 
 ## TypeOfType
 
