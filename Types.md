@@ -95,7 +95,16 @@ This inverts the given `<type>`'s validation, causing it to return `true` if it 
 
 ## EnumType
 
-    <type> = new
+    <type> = new o.EnumType( <valuesArray>, [<arguments>] );
+
+```js
+var rgbType = new o.EnumType( ['red', 'green', 'blue'] );
+if (rgbType.check('red')) console.log('red is in rgb');
+if (!rgbType.check('purple')) console.log('purple is not rgb');
+```
+
+Creates an enum type where the value must strictly match one of the
+values in `<valuesArray>`.
 
 ## TypeOfType
 
