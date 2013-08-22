@@ -4,3 +4,4 @@
 - [Types](wiki/Types)
 - [o.Type](wiki/o.Type)
 - [Utilities](wiki/Utilities)
+- [Best Practices](wiki/Best-Practices)
