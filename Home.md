@@ -1,7 +1,7 @@
 - [o.Constructor](wiki/o.Constructor)
 - [o.Trait](wiki/o.Trait)
 - [o.Attribute](wiki/o.Attribute)
-- [Types](wiki/Types)
 - [o.Type](wiki/o.Type)
+- [Types](wiki/Types)
 - [Utilities](wiki/Utilities)
 - [Best Practices](wiki/Best-Practices)
