@@ -70,13 +70,13 @@ This type constructor creates a type that verifies that the passed in value pass
 
 ## AllType
 
-    <type> = new o.AllType( <typesArray>, [<arguments>] );
+    <type> = new o.AllType( <typesArray>, [<arguments>] )
 
 Similar to `o.AnyType`, this type constructor verifies that the passed in value passes every single one of the types in `<typesArray>`.
 
 ## NoneType
 
-    <type> = new o.NoneType( <typesArray>, [<arguments>] );
+    <type> = new o.NoneType( <typesArray>, [<arguments>] )
 
 This is the opposite of `o.AllType` in that value must not pass any of the types in `<typesArray>`.
 
@@ -95,7 +95,7 @@ This inverts the given `<type>`'s validation, causing it to return `true` if it 
 
 ## EnumType
 
-    <type> = new o.EnumType( <valuesArray>, [<arguments>] );
+    <type> = new o.EnumType( <valuesArray>, [<arguments>] )
 
 ```js
 var rgbType = new o.EnumType( ['red', 'green', 'blue'] );
@@ -108,7 +108,7 @@ values in `<valuesArray>`.
 
 ## TypeOfType
 
-    <type> = new o.TypeOfType( <typeofString>, [<arguments>] );
+    <type> = new o.TypeOfType( <typeofString>, [<arguments>] )
 
 ```js
 var stringType = new o.TypeOfType( 'string' );
@@ -118,9 +118,11 @@ if (!stringType.check(new String('foo'))) console.log('string object is not type
 
 Creates a type that validates that the value is `typeof` `<typeofString>`.  This is actually how all the pre-defined primitive types are created, such as `o.booleanPrimitiveType` and `o.numberPrimitiveType`.
 
+Considering that all the types that `typeof` checks already have a corresponding pre-defined type, there should be no need to use this type.
+
 ## InstanceOfType
 
-    <type> = new o.InstanceOfType( <constructor>, [<arguments>] );
+    <type> = new o.InstanceOfType( <constructor>, [<arguments>] )
 
 ```js
 var Dog = function (name) { this.name=name };
@@ -134,14 +136,59 @@ if (!isDogType.checl(whiskers)) console.log('whiskers is not a dog');
 
 Creates a type that validates that the value is an `instanceof` the `<constructor>` function.  Many of the pre-defined types are created using this, such as `o.stringObjectType` and `o.arrayType`.
 
+Typically a `DuckType` is a much better choice for validating objects than this type.
+
 ## DuckType
+
+    <type> = new o.DuckType( <propertiesArray>, [<arguments>] )
+    <type> = new o.DuckType( <propertiesObject>, [<arguments>] )
+
+```js
+var personType = new o.DuckType( ['name', 'age'] );
+if (personType.check({name:'Bob', age:67})) console.log('bob is a person');
+if (!personType.check({name:'Fido'})) console.log('fido is not a person');
+```
+
+If `<propertiesArray>` is passed then a type will be returned that validates that
+the value is an object and that the object has the specified properties defined.
+
+```js
+var personType = new o.DuckType( {name:o.stringType, age:o.integerType} );
+if (personType.check({name:'Fred', age:34})) console.log('fred looks like a person');
+if (personType.check({name:'Ted', age:'98'})) console.log('ted does not look like a person.);
+```
+
+Instead of `<propertiesArray>` you can specify `<propertiesObject>` where the object keys are the property names that must be defined on the value object, and the object values are types that the value object's property values must pass.
+
+Duck types are a great way to validate objects as they check that the object supports an interface that you depend on, abstracting away what the object is, and focusing on what the object does.
 
 ## ArrayOfType
 
+    <type> = new o.ArrayOfType( <type>, [<arguments>] )
+
+```js
+var arrayOfIntsType = new o.ArrayOfType( o.integerType );
+if (arrayOfIntsType.check([1, 2, 3])) console.log('1,2,3 is an array of integers');
+if (!arrayOfIntsType.check(['a', 'b', 'c'])) console.log('a,b,c is not an array of integers');
+```
+
+Creates a type that validates that the value is an array containing values that match the `<type>`.
+
 ## ObjectOfType
+
+    <type> = new o.ObjectOfType( <type>, [<arguments>] )
+
+Like `o.ArrayOfType`, but checks that the value is an object and that the key values within the object match the `<type>`.
 
 ## PatternType
 
-```javascript
+    <type> = new o.PatternType( <RegExp>, [<arguments>] )
+
+```js
 var nameType = new o.PatternType(/^[A-Z][a-z]+$/);
+if (nameType.check('George')) console.log('George looks like a name');
+if (!nameType.check('george')) console.log('george does not look like a name');
 ```
+
+Creates a type that checks that the values passes the `<RegExp>` pattern.
+
