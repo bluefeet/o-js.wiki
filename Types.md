@@ -108,6 +108,16 @@ values in `<valuesArray>`.
 
 ## TypeOfType
 
+    <type> = new o.TypeOfType( <typeofString>, [<arguments>] );
+
+```js
+var stringType = new o.TypeOfType( 'string' );
+if (stringType.check('foo')) console.log('string primitive is typeof string');
+if (!stringType.check(new String('foo'))) console.log('string object is not typeof string')
+```
+
+Creates a type that validates that the value is `typeof` `<typeofString>.  This is actually how all the pre-defined primitive types are created, such as `o.booleanPrimitiveType` and `o.numberPrimitiveType`.
+
 ## InstanceOfType
 
 ## DuckType
