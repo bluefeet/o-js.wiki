@@ -1,3 +1,23 @@
+# Method Modifiers
+
+## before
+
+## after
+
+## around
+
+# Utilities
+
+## construct
+
+## augment
+
+## merge
+
+## clone
+
+## has
+
 # Properties
 
 ## reader
@@ -11,23 +31,3 @@
 ## clearer
 
 ## proxy
-
-# Method Modifiers
-
-## before
-
-## after
-
-## around
-
-# Other
-
-## construct
-
-## augment
-
-## merge
-
-## clone
-
-## has
