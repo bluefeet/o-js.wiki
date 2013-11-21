@@ -57,14 +57,59 @@ An object containing [o.Attribute](o.Attribute) objects, or arguments to create 
 
 ## methods
 
+```javascript
+methods: {
+    increase: function (amount) {
+        this.value( this.value() + amount );
+    }
+}
+```
+
+An object containing functions where the key will be the name of the function.
+
 ## around
+
+```javascript
+around: {
+    save: function (orig, data) {
+        console.log('Saving ' + data + '...');
+        orig( data );
+        console.log('Saved!');
+    }
+}
+```
+
+Wraps the the specified method in a function, allowing you to do things before and after the method call, change the argument, or even decide not to call the original method.
 
 ## before
 
+```javascript
+before: {
+   save: function () { console.log('Saving...') }
+}
+```
+
+Calls the specified function before calling the underlying method.
+
 ## after
+
+```javascript
+after: {
+   save: function () { console.log('Saved!') }
+}
+```
+
+Calls the specified function after calling the underlying method.
 
 # Methods
 
 ## install
+
+```javascript
+MyTrait.install( myObject );
+// Now myObject has all the attributes, methods, etc, provided by MyTrait.
+```
+
+Installs the trait's interface onto an object.
 
 ## setFromArgs
