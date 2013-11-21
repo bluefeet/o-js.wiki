@@ -113,3 +113,9 @@ MyTrait.install( myObject );
 Installs the trait's interface onto an object.
 
 ## setFromArgs
+
+```javascript
+MyTrait.setFromArgs( myObject, { /* arguments */ } );
+```
+
+Applies the arguments to the object via the trait's (and any traits in the `traits:[]` argument) attributes.
