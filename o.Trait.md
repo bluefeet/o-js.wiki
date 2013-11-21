@@ -1,3 +1,34 @@
+```javascript
+var PlayerTrait = new o.Trait({
+    attributes: {
+        id: { type:o.integerType, required:true }
+    }
+});
+
+var Computer = new o.Constructor({
+    traits: [ PlayerTrait ],
+    attributes: {
+        difficulty: { type:o.enumType(['easy', 'hard']), devoid:'easy' }
+    }
+});
+
+var Human = new o.Constructor({
+    traits: [ PlayerTrait ],
+    attributes: {
+        name: { type:o.nonEmptyStringType, required:true }
+    }
+});
+
+var human = new Human({ id:1, name:'Fischer' });
+var computer = new Computer({ id:2, name:'Blue' });
+
+// Or, apply the trait to an existing object.
+var customPlayer = { id:3 };
+PlayerTrait.install( customPlayer );
+```
+
+`o.Trait` creates a trait object which can be applied to other objects, extending their functionality with the trait's interface.  Trait objects can also be used with the `traits:[]` arguments to `o.Constructor` and `o.Trait`.  Multiple traits can be applied to a single object, bypassing JavaScript's limited single-inheritance model, enforcing the [Composition over Inheritance](http://en.wikipedia.org/wiki/Composition_over_inheritance) technique.
+
 # Arguments
 
 ## traits
