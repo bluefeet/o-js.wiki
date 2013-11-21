@@ -209,7 +209,7 @@ o.nonEmptyStringType.validate( value );
 // Do something with the valid value.
 ```
 
-And if you'd like to apply coercion you can do that too with `coerce()`.  Note that this will throw an exception if the coerced value does not pass the type's validation.  While not recommended, if you'd just like to coerce and bypass validation you can use `coerceOnly()` function.
+And if you'd like to apply coercion you can do that too with `coerce()`.  Note that this will throw an exception if the coerced value does not pass the type's validation.  While not recommended, if you'd just like to coerce and bypass validation you can use the `coerceOnly()` function.
 
 ```js
 var roundNum = o.numberType.subtype({
