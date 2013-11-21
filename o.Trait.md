@@ -38,6 +38,8 @@ PlayerTrait.install( customPlayer );
 
 ## traits
 
+    [traits: <arrayOfTraits>]
+
 ```javascript
 traits: [ TraitOne, TraitTwo ]
 ```
@@ -45,6 +47,8 @@ traits: [ TraitOne, TraitTwo ]
 An array of traits which will be installed to the target object before this trait is installed.
 
 ## attributes
+
+    [attributes: <objectOfAttributes>]
 
 ```javascript
 attributes: {
@@ -57,6 +61,8 @@ An object containing [o.Attribute](o.Attribute) objects, or arguments to create 
 
 ## methods
 
+    [methods: <objectOfMethods>]
+
 ```javascript
 methods: {
     increase: function (amount) {
@@ -68,6 +74,8 @@ methods: {
 An object containing functions where the key will be the name of the function.
 
 ## around
+
+    [around: <objectOfAroundModifiers>]
 
 ```javascript
 around: {
@@ -83,6 +91,8 @@ Wraps the the specified method in a function, allowing you to do things before a
 
 ## before
 
+    [before: <objectOfBeforeModifiers>]
+
 ```javascript
 before: {
    save: function () { console.log('Saving...') }
@@ -92,6 +102,8 @@ before: {
 Calls the specified function before calling the underlying method.
 
 ## after
+
+    [after: <objectOfAfterModifiers>]
 
 ```javascript
 after: {
@@ -105,6 +117,8 @@ Calls the specified function after calling the underlying method.
 
 ## install
 
+    <trait>.install( <object> )
+
 ```javascript
 MyTrait.install( myObject );
 // Now myObject has all the attributes, methods, etc, provided by MyTrait.
@@ -113,6 +127,8 @@ MyTrait.install( myObject );
 Installs the trait's interface onto an object.
 
 ## setFromArgs
+
+    <trait>.setFromArgs( <object>, <argumentsObject> )
 
 ```javascript
 MyTrait.setFromArgs( myObject, { /* arguments */ } );
