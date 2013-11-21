@@ -1,3 +1,5 @@
+`o.Constructor` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the constructor is installed on the constructor's prototype so that any objects created with the constructor have the trait automatically applied.
+
 ```javascript
 var Person = new o.Constructor({
     attributes: {
@@ -18,7 +20,5 @@ var bilbo = new Person({
 
 console.log( bilbo.fullName() ); // Bilbo Baggins
 ```
-
-`o.Constructor` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the constructor is installed on the constructor's prototype so that any objects created with the constructor have the trait automatically applied.
 
 See the [o.Trait Documentation](o.Trait) for what arguments this accepts.
