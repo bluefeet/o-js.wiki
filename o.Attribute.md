@@ -64,4 +64,4 @@ var
 
 ## install
 
-## rebuilt
+## rebuild
