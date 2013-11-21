@@ -21,4 +21,4 @@ console.log( bilbo.fullName() ); // Bilbo Baggins
 
 `o.Constructor` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the constructor is installed on the constructor's prototype so that any objects created with the constructor have the trait automatically applied.
 
-See the [o.Trait](o.Trait) documentation for documentation on what arguments this accepts.
+See the [o.Trait Documentation](o.Trait) for what arguments this accepts.
