@@ -48,15 +48,37 @@ Note that the required check is only evaluated when the attribute value is read 
 
 Declares the validation that the value being written (whether via arguments, calling the writer, or via devoid) must pass.
 
-Validation can be specified in three forms, 1) by passing a string which will pass if calling `typeof` on the value returns the same string, 2) by passing a function which will be called with the value as its only argument and is expected to return true or false, or 3) a [o.Type](o.Type) object.
+Validation can be specified in three forms, 1) by passing a string which will pass if calling `typeof` on the value returns the same string, 2) by passing a function which will be called with the value as its only argument and is expected to return true or false, or 3) an [o.Type](o.Type) object.
 
 ## coerce
 
+    [coerce: <true|false>]
+
+Whether or not to utilize the type's coercion (if it is an o.Type object, and the type supports coercion).
+
+Defaults to false.
+
 ## filter
+
+    [filter: <function>]
+
+The filter function, if present, will be called when a value is being written and is expected to return a replacement, filtered, value.  The filter is called before any validation has been attempted.
+
+This argument is provided for the sake of simple one-off filtering.  If you want to reuse the filtering you should probably just make a type and use coercions for your filtering.
 
 ## augments
 
+    [augments: <constructor>]
+
+Given a constructor function this will validate that the value being written is an `instanceof` the constructor.
+
+The same functionality can be had be creating a new `o.InstanceOfType` and assigning the type argument to it.
+
 ## chain
+
+    [chain: <true|false>]
+
+Be default, when writing a value, the old value is returned by the writer.  But, if chain is true the object will be returned instead, allowing you to chain together writes.
 
 ## reader
 
