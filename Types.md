@@ -194,7 +194,7 @@ Creates a type that checks that the values passes the `<RegExp>` pattern.
 
 # Using Types Standalone
 
-Types can be used independently, such as in conjunction with form validation libraries.  If you'd like to check if a value is valid, or not, use the `check()` function:
+Types can be used independently of the rest of o.js, such as in conjunction with form validation libraries.  If you'd like to check if a value is valid, or not, use the `check()` function:
 
 ```js
 if (o.integerType.check( value )) {
