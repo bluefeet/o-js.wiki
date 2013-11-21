@@ -192,3 +192,29 @@ if (!nameType.check('george')) console.log('george does not look like a name');
 
 Creates a type that checks that the values passes the `<RegExp>` pattern.
 
+# Using Types Standalone
+
+Types can be used independently, such as in conjunction with form validation libraries.  If you'd like to check if a value is valid, or not, use the `check()` function:
+
+```js
+if (o.integerType.check( value )) {
+    // Do something with the valid value.
+}
+```
+
+If you'd like an exception to be thrown you can use the `validate()` function.
+
+```js
+o.nonEmptyStringType.validate( value );
+// Do something with the valid value.
+```
+
+And if you'd like to apply coercion you can do that too with `coerce()`.  Note that this will throw an exception if the coerced value does not pass the type's validation.  While not recommended, if you'd just like to coerce and bypass validation you can use `coerceOnly()` function.
+
+```js
+var roundNum = o.numberType.subtype({
+    coerce: function (val) { return Math.round(val) }
+});
+var value = 2.5;
+value = roundNum.coerce( value ); // 3
+```
