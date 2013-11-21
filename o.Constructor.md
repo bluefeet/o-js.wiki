@@ -19,4 +19,6 @@ var bilbo = new Person({
 console.log( bilbo.fullName() ); // Bilbo Baggins
 ```
 
-`o.Constructor` is a thin wrapper around a `o.Trait` which creates a function (object constructor).  When an object is created the underlying trait is installed on the object and the object is returned.  See the [o.Trait](o.Trait) documentation for more documentation of what arguments this accepts.
+`o.Constructor` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the constructor is installed on the constructor's prototype so that any objects created with the constructor have the trait automatically applied.
+
+See the [o.Trait](o.Trait) documentation for documentation on what arguments this accepts.
