@@ -128,7 +128,7 @@ Installs the trait's interface onto an object.
 
 ## setFromArgs
 
-    <trait>.setFromArgs( <object>, <argumentsObject> )
+    <trait>.setFromArgs( <object>, <arguments> )
 
 ```javascript
 MyTrait.setFromArgs( myObject, { /* arguments */ } );
