@@ -45,7 +45,7 @@ Typically, in JavaScript inheritance, all that is setup is prototype inheritance
 
     <object1> = o.merge( <object1>, <object2> [...] );
 
-Takes the first object and merges all subsequent objects in to it.  The father right in the list the object is, the higher its precedence is.
+Takes the first object and merges all subsequent objects in to it.  The farther right in the list the object is, the higher its precedence is.
 
 ## clone
 
