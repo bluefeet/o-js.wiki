@@ -1,3 +1,5 @@
+<img src="http://o-js.com/icon-180x180.png" width="90" height="90">
+
 - [o.Constructor](wiki/o.Constructor)
 - [o.Trait](wiki/o.Trait)
 - [o.Attribute](wiki/o.Attribute)
