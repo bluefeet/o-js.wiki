@@ -49,7 +49,7 @@ Takes the first object and merges all subsequent objects in to it.  The father r
 
 ## clone
 
-   <newObject> = o.clone( <object> );
+    <newObject> = o.clone( <object> );
 
 Clones the object by returning a new one with the same keys and values, constructor, and prototype.
 
