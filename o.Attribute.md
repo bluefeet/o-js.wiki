@@ -1,7 +1,18 @@
-    object = new o.Attribute( arguments );
+Attributes provide the majority of the features provided by o.js.  Attributes manage a single value of an object by providing validation, filtering, access restriction, argument handling, and a host of other features.
 
 ```javascript
-var 
+var date = new o.Attribute({
+    type: o.dateType,
+    required: true
+});
+
+var Contract = new o.Constructor({
+    attributes: {
+       dateCreated: date,
+       dateApproved: date.rebuild({ required: false }),
+       dateCompleted: date.rebuild({ required: false })
+    }
+});
 ```
 
 # Arguments
