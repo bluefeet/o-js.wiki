@@ -82,40 +82,106 @@ Be default, when writing a value, the old value is returned by the writer.  But,
 
 ## reader
 
+    [reader: <string>]
+
+The name of the reader method for reading the value of the attribute.  Defaults to the value of `key`.
+
+Set to `null` to disable the creation of the reader method.
+
 ## writer
+
+    [writer: <string>]
+
+The name of the writer method for writing the value of the attribute.  Defaults to the value of `key`.
+
+Set to `null` to disable the creation of the writer method.
+
+`reader` and `writer` may be the same value (and is the default).  If they are then the method acts like a typical accessor where it acts as a reader if an argument is not passed, and acts as a writer if an argument is passed.
 
 ## predicate
 
+    [predicate: <string>]
+
+The name of the predicate method.  Defaults to `null`, which means no predicate method will be created.  When the predicate method is called it returns `false` if the attribute value is `undefined`, and `true` otherwise.
+
+If you set the predicate to `true` then the predicate method will default to the `key` with `has` prefixed to it, so if the key was `age` then the predicate, when set to `true`, would default to `hasAge`.
+
 ## clearer
+
+    [clearer: <string>]
+
+The name of the clearer method.  Defaults to `null`, which means no clearer method will be created.  This method, when called, will clear the attribute value leaving it in an `undefined` state.
+
+If you set the clearer to `true` then the clearer method will default to the `key` with `clear` prefixed to it, so if the key was `age` then the clearer, when set to `true`, would default to `clearAge`.
 
 ## proxies
 
-# Properties
+    [proxies: <mappingObject>]
 
-## readerMethod
+```javascript
+var Queue = new o.Constructor({
+    attributes: {
+        items: {
+            argKey: null,
+            type: o.ArrayType,
+            devoid: function () { return [] },
+            proxies: { enqueue: 'unshift', dequeue: 'pop' } // FIFO
+        }
+    }
+});
 
-## writerMethod
+var $q = new Queue();
 
-## accessorMethod
+$q->enqueue( 'foo' );
+$q->enqueue( 'bar' );
 
-## predicateMethod
+$q->dequeue(); // foo
+```
 
-## clearerMethod
+Given an object this will proxy specified method calls on the object to calls on the attribute's value (which should be an object that supports the proxied methods).
 
-## proxyMethods
+Proxying methods can be a much cleaner and more flexible way of extending another object's functionality without having to inherit from it.
 
 # Methods
 
 ## getValue
 
+    <attribute>.getValue( <object> );
+
+Given an object, this returns the value of the attribute on that object.
+
 ## setValue
+
+    <attribute>.setValue( <object>, <value> );
+
+Given an object, this sets the value of the attribute on the object.
 
 ## hasValue
 
+    <attribute>.hasValue( <object> );
+
+Returns `true` if the object has the attribute value set (not `undefined`), false otherwise.
+
 ## clearValue
+
+    <attribute>.clearValue( <object> );
+
+Clears the attribute value on the object, leaving it in an `undefined` state.
 
 ## setValueFromArgs
 
+    <attribute>.setValueFromArgs( <object>, <arguments> );
+
+Given an object and arguments this will find the appropriate arguments for this attribute and set it on the object.
+
 ## install
 
+    <attribute>.install( <object> );
+
+Installs the attribute's methods (reader, writer, predicate, clearer, proxies) on to the object.
+
 ## rebuild
+
+    <newAttribute> = <attribute>.rebuild( <args> );
+
+Rebuilds the attribute by combining the attribute's original arguments with the passed in arguments and returning a new attribute object.  This is used internally to change the `key` of an attribute when an existing attribute object is used when creating traits and constructors.
