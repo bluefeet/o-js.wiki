@@ -30,6 +30,13 @@ Creates a new function where the `afterFunction` will be called after the `origF
 
     <newFunction> = o.around( <origFunction>, <aroundFunction> );
 
+```javascript
+var main = function (number) { console.log(number) };
+var around = function (orig, number) { return orig(number + 1) };
+var combined = o.around( main, around );
+combined(2); // Logs 3.
+```
+
 Creates a new function where the `aroundFunction` will be called with an extra first argument, a function that will call the origFunction.
 
 # Utilities
