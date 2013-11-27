@@ -1,44 +1,3 @@
-# Method Modifiers
-
-## before
-
-    <newFunction> = o.before( <origFunction>, <beforeFunction> );
-
-```javascript
-var main = function () { console.log('main') };
-var before = function () { console.log('before') };
-var combined = o.before( main, before );
-combined(); // Logs "before", then "main".
-```
-
-Creates a new function where the `beforeFunction` will be called before the `origFunction`.
-
-## after
-
-    <newFunction> = o.after( <origFunction>, <afterFunction> );
-
-```javascript
-var main = function () { console.log('main') };
-var after = function () { console.log('after') };
-var combined = o.after( main, after );
-combined(); // Logs "main", then "after".
-```
-
-Creates a new function where the `afterFunction` will be called after the `origFunction`.
-
-## around
-
-    <newFunction> = o.around( <origFunction>, <aroundFunction> );
-
-```javascript
-var main = function (number) { console.log(number) };
-var around = function (orig, number) { return orig(number + 1) };
-var combined = o.around( main, around );
-combined(2); // Logs 3.
-```
-
-Creates a new function where the `aroundFunction` will be called with an extra first argument, a function that will call the origFunction.
-
 # Utilities
 
 ## construct
@@ -112,6 +71,47 @@ if (o.has(obj, 'foo')) { /* do something */ }
 ```
 
 This is just shorthand for calling `hasOwnProperty`.
+
+# Method Modifiers
+
+## before
+
+    <newFunction> = o.before( <origFunction>, <beforeFunction> );
+
+```javascript
+var main = function () { console.log('main') };
+var before = function () { console.log('before') };
+var combined = o.before( main, before );
+combined(); // Logs "before", then "main".
+```
+
+Creates a new function where the `beforeFunction` will be called before the `origFunction`.
+
+## after
+
+    <newFunction> = o.after( <origFunction>, <afterFunction> );
+
+```javascript
+var main = function () { console.log('main') };
+var after = function () { console.log('after') };
+var combined = o.after( main, after );
+combined(); // Logs "main", then "after".
+```
+
+Creates a new function where the `afterFunction` will be called after the `origFunction`.
+
+## around
+
+    <newFunction> = o.around( <origFunction>, <aroundFunction> );
+
+```javascript
+var main = function (number) { console.log(number) };
+var around = function (orig, number) { return orig(number + 1) };
+var combined = o.around( main, around );
+combined(2); // Logs 3.
+```
+
+Creates a new function where the `aroundFunction` will be called with an extra first argument, a function that will call the origFunction.
 
 # Properties
 
