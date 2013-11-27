@@ -48,8 +48,14 @@ Creates a new function where the `aroundFunction` will be called with an extra f
 ```javascript
 var Person = o.construct(
     function (args) { this.age = args.age },
-    { age: 1 }
+    {
+        hoursOld: function () {
+            return this.age * 365 * 24;
+        }
+    }
 );
+var bilbo = new Person({ age: 111 });
+console.log( bilbo.hoursOld() ); // 972,360
 ```
 
 Provides shorthand for creating a new constructor with a prototype.  The `prototype` will be merged in to the `constructor`'s prototype.
@@ -57,6 +63,17 @@ Provides shorthand for creating a new constructor with a prototype.  The `protot
 ## augment
 
     <newConstructor> = o.augment( <parentConstructor>, <constructor>, [<prototype>] )
+
+```javascript
+var Point2D = function(x, y){ this.x=x; this.y=y };
+var Point3D = o.augment(
+    Point2D,
+    function (orig, x, y, z) {
+        orig( x, y );
+        this.z = z;
+    }
+);
+```
 
 Uses `o.around` where `parentConstructor` is the `origFunction` and `constructor` is the `aroundFunction`.  The `newConstructor`'s prototype will be set to inherit from the `parentConstructor`'s prototype, and if `prototype` is specified then it will be merged into `newConstructor`'s prototype.
 
@@ -66,17 +83,33 @@ Typically, in JavaScript inheritance, all that is setup is prototype inheritance
 
     <object1> = o.merge( <object1>, <object2> [...] );
 
-Takes the first object and merges all subsequent objects in to it.  The farther right in the list the object is, the higher its precedence is.
+```javascript
+var merged = o.merge({a:1,b:1}, {b:2,c:2}, {c:3,d:3});
+// {a:1, b:2, c:3, d:3}
+```
+
+Takes the first object and merges all subsequent objects in to it.  The farther right in the list the object is, the higher its precedence is.  Returns the first object.
 
 ## clone
 
     <newObject> = o.clone( <object> );
+
+```javascript
+var obj1 = {foo:'bar'};
+var obj2 = o.clone( obj1 );
+console.log( obj2.foo ); // 'bar'
+```
 
 Clones the object by returning a new one with the same keys and values, constructor, and prototype.
 
 ## has
 
     <boolean> = o.has( <object>, <key> );
+
+```javascript
+var obj = {foo:'bar'};
+if (o.has(obj, 'foo')) { /* do something */ }
+```
 
 This is just shorthand for calling `hasOwnProperty`.
 
