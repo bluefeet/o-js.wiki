@@ -72,7 +72,7 @@ if (o.has(obj, 'foo')) { /* do something */ }
 
 This is just shorthand for calling `hasOwnProperty`.
 
-# Method Modifiers
+# Function Modifiers
 
 ## before
 
