@@ -6,7 +6,7 @@ var date = new o.Attribute({
     required: true
 });
 
-var Contract = new o.Constructor({
+var Contract = new o.Class({
     attributes: {
        dateCreated: date,
        dateApproved: date.rebuild({ required: false }),
@@ -130,7 +130,7 @@ If you set the clearer to `true` then the clearer method will default to the `ke
     [proxies: <mappingObject>]
 
 ```javascript
-var Queue = new o.Constructor({
+var Queue = new o.Class({
     attributes: {
         items: {
             argKey: null,
@@ -195,4 +195,4 @@ Installs the attribute's methods (reader, writer, predicate, clearer, proxies) o
 
     <newAttribute> = <attribute>.rebuild( <args> );
 
-Rebuilds the attribute by combining the attribute's original arguments with the passed in arguments and returning a new attribute object.  This is used internally to change the `key` of an attribute when an existing attribute object is used when creating traits and constructors.
+Rebuilds the attribute by combining the attribute's original arguments with the passed in arguments and returning a new attribute object.  This is used internally to change the `key` of an attribute when an existing attribute object is used when creating traits and classes.

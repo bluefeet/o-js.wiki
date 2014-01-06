@@ -1,6 +1,6 @@
 # Objects
 
-Many type objects are already defined for all of the built-in JavaScript types.  Below is the list of the types that are currently available.  These type objects are all instances of the [o.Type](o.Type) constructor.
+Many type objects are already defined for all of the built-in JavaScript types.  Below is the list of the types that are currently available.  These type objects are all instances of the [o.Type](o.Type) class.
 
 ```text
 undefined
@@ -30,18 +30,18 @@ defined
 To use these type objects just prefix them with `o.` and suffix them with `Type`, so `integer` becomes `o.integerType`.  For example:
 
 ```js
-var Person = new o.Constructor({
+var Person = new o.Class({
     attributes: {
         age: { type: o.integerType }
     }
 });
 ```
 
-# Constructors
+# Classes
 
-Type constructors are used to construct complex types that solve common problems.  These constructors all inherit from the [o.Type](o.Type) constructor and support all its arguments and methods.
+Type classes are used to construct complex types that solve common problems.  These classes all inherit from the [o.Type](o.Type) class and support all its arguments and methods.
 
-These constructors all accept two arguments.  The first argument is defined by the individual constructor and is required.  The second argument is optional and, if present, must be an object containing arguments as accepted by [o.Type](o.Type).
+These classes all accept two arguments.  The first argument is defined by the individual class and is required.  The second argument is optional and, if present, must be an object containing arguments as accepted by [o.Type](o.Type).
 
 ## EqualType
 
@@ -66,13 +66,13 @@ if (numOrStrType.check('a')) console.log('"a" is a num or str');
 if (!numOrStrType.check(null)) console.log('null is not a num or str');
 ```
 
-This type constructor creates a type that verifies that the passed in value passes at least one of the types in `<typesArray>`.
+This type class creates a type that verifies that the passed in value passes at least one of the types in `<typesArray>`.
 
 ## AllType
 
     <type> = new o.AllType( <typesArray>, [<arguments>] )
 
-Similar to `o.AnyType`, this type constructor verifies that the passed in value passes every single one of the types in `<typesArray>`.
+Similar to `o.AnyType`, this type class verifies that the passed in value passes every single one of the types in `<typesArray>`.
 
 ## NoneType
 

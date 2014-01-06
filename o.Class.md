@@ -1,7 +1,7 @@
-`o.Constructor` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the constructor is installed on the constructor's prototype so that any objects created with the constructor have the trait automatically applied.
+`o.Class` is a thin wrapper around a `o.Trait` and accepts all the same arguments.  The underlying trait of the class is installed on the class's prototype so that any objects created by the class have the trait automatically applied.
 
 ```javascript
-var Person = new o.Constructor({
+var Person = new o.Class({
     attributes: {
         firstName: { type:o.nonEmptyStringType, required:true },
         lastName: { type:o.nonEmptyStringType, required:true },

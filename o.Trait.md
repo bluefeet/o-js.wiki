@@ -1,6 +1,6 @@
-`o.Trait` creates a trait object which can be applied to other objects, extending their functionality with the trait's interface.  Trait objects can also be used with the `traits:[]` arguments to `o.Constructor` and `o.Trait`.  Multiple traits can be applied to a single object, bypassing JavaScript's single-inheritance model, supporting the [Composition over Inheritance](http://en.wikipedia.org/wiki/Composition_over_inheritance) technique.
+`o.Trait` creates a trait object which can be applied to other objects, extending their functionality with the trait's interface.  Trait objects can also be used with the `traits:[]` arguments to `o.Class` and `o.Trait`.  Multiple traits can be applied to a single object, bypassing JavaScript's single-inheritance model, supporting the [Composition over Inheritance](http://en.wikipedia.org/wiki/Composition_over_inheritance) technique.
 
-A typical use case would be to define a shared interface between a set of constructors.
+A typical use case would be to define a shared interface between a set of classes.
 
 ```javascript
 var PlayerTrait = new o.Trait({
@@ -9,14 +9,14 @@ var PlayerTrait = new o.Trait({
     }
 });
 
-var Computer = new o.Constructor({
+var Computer = new o.Class({
     traits: [ PlayerTrait ],
     attributes: {
         difficulty: { type:o.enumType(['easy', 'hard']), devoid:'easy' }
     }
 });
 
-var Human = new o.Constructor({
+var Human = new o.Class({
     traits: [ PlayerTrait ],
     attributes: {
         name: { type:o.nonEmptyStringType, required:true }
