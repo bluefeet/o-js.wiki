@@ -1,4 +1,10 @@
-`o.Trait` creates a trait object which can be applied to other objects, extending their functionality with the trait's interface.  Trait objects can also be used with the `traits:[]` arguments to `o.Class` and `o.Trait`.  Multiple traits can be applied to a single object, bypassing JavaScript's single-inheritance model, supporting the [Composition over Inheritance](http://en.wikipedia.org/wiki/Composition_over_inheritance) technique.
+`o.Trait` creates a trait object which can be applied to other objects,
+extending their functionality with the trait's interface.  Trait objects
+can also be used with the `traits:[]` arguments to `o.Class` and `o.Trait`.
+Multiple traits can be applied to a single object, bypassing JavaScript's
+single-inheritance model, supporting the
+[Composition over Inheritance](http://en.wikipedia.org/wiki/Composition_over_inheritance)
+technique.
 
 A typical use case would be to define a shared interface between a set of classes.
 
@@ -36,16 +42,6 @@ PlayerTrait.install( customPlayer );
 
 # Arguments
 
-## traits
-
-    [traits: <arrayOfTraits>]
-
-```javascript
-traits: [ TraitOne, TraitTwo ]
-```
-
-An array of traits which will be installed to the target object before this trait is installed.
-
 ## attributes
 
     [attributes: <objectOfAttributes>]
@@ -57,7 +53,32 @@ attributes: {
 }
 ```
 
-An object containing [o.Attribute](o.Attribute) objects, or arguments to create them, where the key will be used as the attribute's `key` argument.  If an attribute object is passed, rather than arguments for one, and the attribute's key does not match then the attribute's `rebuild()` method will be called to create a new attribute object with the specified key.
+An object containing [o.Attribute](o.Attribute) objects, or arguments to create them,
+where the key will be used as the attribute's `key` argument.  If an attribute object
+is passed, rather than arguments for one, and the attribute's key does not match then
+the attribute's `rebuild()` method will be called to create a new attribute object with
+the specified key.
+
+## traits
+
+    [traits: <arrayOfTraits>]
+
+```javascript
+traits: [ TraitOne, TraitTwo ]
+```
+
+An array of traits which will be installed to the target object before this trait is installed.
+
+## requires
+
+    [requires: <arrayOfPropertyNames>]
+
+```javscript
+requires: ['propOne', 'propTwo']
+```
+
+When the trait is being installed onto an object the specified properties must be defined or
+an error will be thrown.
 
 ## methods
 
@@ -87,7 +108,8 @@ around: {
 }
 ```
 
-Wraps the the specified method in a function, allowing you to do things before and after the method call, change the argument, or even decide not to call the original method.
+Wraps the the specified method in a function, allowing you to do things before and
+after the method call, change the argument, or even decide not to call the original method.
 
 ## before
 
@@ -113,18 +135,23 @@ after: {
 
 Calls the specified function after calling the underlying method.
 
+# Attributes
+
+## type
+
 # Methods
 
 ## install
 
-    <trait>.install( <object> )
+    <trait>.install( <object>, [<arguments>] )
 
 ```javascript
 MyTrait.install( myObject );
 // Now myObject has all the attributes, methods, etc, provided by MyTrait.
 ```
 
-Installs the trait's interface onto an object.
+Installs the trait's interface onto an object.  If an arguments object is passed then
+then `setFromArgs` will be called for you after the install is done.
 
 ## setFromArgs
 
@@ -134,4 +161,5 @@ Installs the trait's interface onto an object.
 MyTrait.setFromArgs( myObject, { /* arguments */ } );
 ```
 
-Applies the arguments to the object via the trait's (and any traits in the `traits:[]` argument) attributes.
+Applies the arguments to the object via the trait's (and any traits in the
+`traits:[]` argument) attributes.

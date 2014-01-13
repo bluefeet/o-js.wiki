@@ -72,6 +72,32 @@ if (o.has(obj, 'foo')) { /* do something */ }
 
 This is just shorthand for calling `hasOwnProperty`.
 
+## local
+
+    o.local( <object>, <property>, <function> );
+
+```javascript
+var obj = { foo: 32 };
+o.local( obj, 'foo', function(){
+    console.log( obj.foo ); // 32
+    obj.foo = 501;
+    console.log( obj.foo ); // 501
+});
+console.log( obj.foo ); // 32
+```
+
+Within the scope of the function this will localize the specified `property` on the
+`object`.  This way the property can be changed and any called code will then see the
+new property value.  When scope leaves the function the property will be restored to
+its original value.  This is useful for modifying global variables without making a
+permanent global impact.
+
+If an exception is thrown during the function's execution the exception will be caught,
+the property will still be restored to its original value, and the exception will be
+rethrown.
+
+## ucFirst
+
 # Function Modifiers
 
 ## before

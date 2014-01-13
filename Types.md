@@ -1,6 +1,8 @@
 # Objects
 
-Many type objects are already defined for all of the built-in JavaScript types.  Below is the list of the types that are currently available.  These type objects are all instances of the [o.Type](o.Type) class.
+Many type objects are already defined for all of the built-in JavaScript types.  Below is
+the list of the types that are currently available.  These type objects are all instances
+of the [o.Type](o.Type) class.
 
 ```text
 undefined
@@ -18,6 +20,7 @@ defined
         numberObject
         integer
         positive
+        posotiveInt
         negative
         nonZero
     object
@@ -25,9 +28,15 @@ defined
         array
         regExp
         date
+        simpleObject
+        class
+        trait
+        attribute
+        type
 ```
 
-To use these type objects just prefix them with `o.` and suffix them with `Type`, so `integer` becomes `o.integerType`.  For example:
+To use these type objects just prefix them with `o.` and suffix them with `Type`, so
+`integer` becomes `o.integerType`.  For example:
 
 ```js
 var Person = new o.Class({
@@ -37,11 +46,29 @@ var Person = new o.Class({
 });
 ```
 
+The `simpleObject` type subtypes the `object` type and additionally checks that the
+value's constructor is `Object`.
+
+The `class`, `trait`, `attribute`, and `type` types are used to validate that a
+given object is an instance of the `o.Class`, `o.Trait`, `o.Attribute`, and `o.Type`
+constuctors.  Each of these types has a coercion defined which checks if the value
+is a `simpleObject`, and if it is it uses the value as arguments for creating
+an appropriate object.  So, for example these two lines do the same thing:
+
+```javascript
+obj = new o.Trait({});
+obj = o.traitType.coerce({});
+```
+
 # Classes
 
-Type classes are used to construct complex types that solve common problems.  These classes all inherit from the [o.Type](o.Type) class and support all its arguments and methods.
+Type classes are used to construct complex types that solve common problems.  These
+classes all inherit from the [o.Type](o.Type) class and support all its arguments
+and methods.
 
-These classes all accept two arguments.  The first argument is defined by the individual class and is required.  The second argument is optional and, if present, must be an object containing arguments as accepted by [o.Type](o.Type).
+These classes all accept two arguments.  The first argument is defined by the
+individual class and is required.  The second argument is optional and, if present,
+must be an object containing arguments as accepted by [o.Type](o.Type).
 
 ## EqualType
 
@@ -53,7 +80,8 @@ if (greenType.check('green')) console.log('green is green');
 if (!greenType.check('blue')) console.log('blue is not green');
 ```
 
-Creates a type that validates that the passed in value passes a strict comparison against the `<value>` argument.
+Creates a type that validates that the passed in value passes a strict comparison
+against the `<value>` argument.
 
 ## AnyType
 
@@ -66,19 +94,22 @@ if (numOrStrType.check('a')) console.log('"a" is a num or str');
 if (!numOrStrType.check(null)) console.log('null is not a num or str');
 ```
 
-This type class creates a type that verifies that the passed in value passes at least one of the types in `<typesArray>`.
+This type class creates a type that verifies that the passed in value passes at least
+one of the types in `<typesArray>`.
 
 ## AllType
 
     <type> = new o.AllType( <typesArray>, [<arguments>] )
 
-Similar to `o.AnyType`, this type class verifies that the passed in value passes every single one of the types in `<typesArray>`.
+Similar to `o.AnyType`, this type class verifies that the passed in value passes every
+single one of the types in `<typesArray>`.
 
 ## NoneType
 
     <type> = new o.NoneType( <typesArray>, [<arguments>] )
 
-This is the opposite of `o.AllType` in that value must not pass any of the types in `<typesArray>`.
+This is the opposite of `o.AllType` in that value must not pass any of the types in
+`<typesArray>`.
 
 ## NotType
 
@@ -91,7 +122,8 @@ if (!notNullType.check(null)) console.log('null is not not null');
 if (notNullType.check(1)) console.log('1 is not null');
 ```
 
-This inverts the given `<type>`'s validation, causing it to return `true` if it would have returned `false`, and `false` if it would have returned `true`.
+This inverts the given `<type>`'s validation, causing it to return `true` if it would
+have returned `false`, and `false` if it would have returned `true`.
 
 ## EnumType
 
@@ -116,9 +148,12 @@ if (stringType.check('foo')) console.log('string primitive is typeof string');
 if (!stringType.check(new String('foo'))) console.log('string object is not typeof string')
 ```
 
-Creates a type that validates that the value is `typeof` `<typeofString>`.  This is actually how all the pre-defined primitive types are created, such as `o.booleanPrimitiveType` and `o.numberPrimitiveType`.
+Creates a type that validates that the value is `typeof` `<typeofString>`.  This is
+actually how all the pre-defined primitive types are created, such as
+`o.booleanPrimitiveType` and `o.numberPrimitiveType`.
 
-Considering that all the types that `typeof` checks already have a corresponding pre-defined type, there should be no need to use this type.
+Considering that all the types that `typeof` checks already have a corresponding
+pre-defined type, there should be no need to use this type.
 
 ## InstanceOfType
 
@@ -134,9 +169,15 @@ if (isDogType.check(fido)) console.log('fido is a dog');
 if (!isDogType.checl(whiskers)) console.log('whiskers is not a dog');
 ```
 
-Creates a type that validates that the value is an `instanceof` the `<constructor>` function.  Many of the pre-defined types are created using this, such as `o.stringObjectType` and `o.arrayType`.
+Creates a type that validates that the value is an `instanceof` the `<constructor>`
+function.  Many of the pre-defined types are created using this, such as
+`o.stringObjectType` and `o.arrayType`.
 
 Typically a `DuckType` is a much better choice for validating objects than this type.
+
+If the `constructor` was created by `o.Class` then a coercion will be declared on the
+created type which will check if the value is a `simpleObject`, and if it is, it will
+use the value as arguments to the constructor to create an instance.
 
 ## DuckType
 
@@ -158,9 +199,13 @@ if (personType.check({name:'Fred', age:34})) console.log('fred looks like a pers
 if (personType.check({name:'Ted', age:'98'})) console.log('ted does not look like a person.);
 ```
 
-Instead of `<propertiesArray>` you can specify `<propertiesObject>` where the object keys are the property names that must be defined on the value object, and the object values are types that the value object's property values must pass.
+Instead of `<propertiesArray>` you can specify `<propertiesObject>` where the object
+keys are the property names that must be defined on the value object, and the object
+values are types that the value object's property values must pass.
 
-Duck types are a great way to validate objects as they check that the object supports an interface that you depend on, abstracting away what the object is, and focusing on what the object does.
+Duck types are a great way to validate objects as they check that the object supports
+an interface that you depend on, abstracting away what the object is, and focusing
+on what the object does.
 
 ## ArrayOfType
 
@@ -172,13 +217,21 @@ if (arrayOfIntsType.check([1, 2, 3])) console.log('1,2,3 is an array of integers
 if (!arrayOfIntsType.check(['a', 'b', 'c'])) console.log('a,b,c is not an array of integers');
 ```
 
-Creates a type that validates that the value is an array containing values that match the `<type>`.
+Creates a type that validates that the value is an array containing values that
+match the `<type>`.
+
+A coercion is declared on this type wich will coerce any values within the array using
+the inner type's coercion logic (if any).
 
 ## ObjectOfType
 
     <type> = new o.ObjectOfType( <type>, [<arguments>] )
 
-Like `o.ArrayOfType`, but checks that the value is an object and that the key values within the object match the `<type>`.
+Like `o.ArrayOfType`, but checks that the value is an object and that the key values
+within the object match the `<type>`.
+
+A coercion is declared on this tye which will coerce any values within the object using
+the inner type's coercion logic (if any).
 
 ## PatternType
 
@@ -194,7 +247,9 @@ Creates a type that checks that the values passes the `<RegExp>` pattern.
 
 # Using Types Standalone
 
-Types can be used independently of the rest of o.js, such as in conjunction with form validation libraries.  If you'd like to check if a value is valid, or not, use the `check()` function:
+Types can be used independently of the rest of o.js, such as in conjunction with
+form validation libraries.  If you'd like to check if a value is valid, or not,
+use the `check()` function:
 
 ```js
 if (o.integerType.check( value )) {
@@ -209,7 +264,10 @@ o.nonEmptyStringType.validate( value );
 // Do something with the valid value.
 ```
 
-And if you'd like to apply coercion you can do that too with `coerce()`.  Note that this will throw an exception if the coerced value does not pass the type's validation.  While not recommended, if you'd just like to coerce and bypass validation you can use the `coerceOnly()` function.
+And if you'd like to apply coercion you can do that too with `coerce()`.  Note
+that this will throw an exception if the coerced value does not pass the type's
+validation.  While not recommended, if you'd just like to coerce and bypass
+validation you can use the `coerceOnly()` function.
 
 ```js
 var roundNum = o.numberType.subtype({
