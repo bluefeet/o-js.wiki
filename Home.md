@@ -7,6 +7,7 @@
 - [Types](wiki/Types)
 - [Plumbing](wiki/Plumbing)
 - [Best Practices](wiki/Best-Practices)
+- [Contributing](wiki/Contributing)
 - [Media](wiki/Media)
 
 [The o-js.com Site](http://o-js.com)
