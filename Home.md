@@ -1,4 +1,3 @@
-[The o-js.com Site](http://o-js.com)
 
 # Documentation
 
@@ -10,6 +9,7 @@
 - [Plumbing](wiki/Plumbing)
 - [Best Practices](wiki/Best-Practices)
 - [Media](wiki/Media)
+- [The o-js.com Site](http://o-js.com)
 
 # Custom Builds
 
