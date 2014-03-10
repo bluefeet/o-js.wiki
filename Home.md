@@ -47,7 +47,7 @@ In order to run the tests, minify the javascript, and/or create a custom build y
 - node.js - If you are on a Mac you can use [Homebrew](http://brew.sh/) to install this.
 - Perl - The build tools require Perl to create the combined `o.js` file.
 - Install the devDepencies:
--- Open up a shell and get into the directory where you have the o-js repo cloned.
--- `npm install`
--- `npm install -g grunt-cli tap`
+ - Open up a shell and get into the directory where you have the o-js repo cloned.
+ - `npm install`
+ - `npm install -g grunt-cli tap`
 - Make sure everything works by running `grunt`.
