@@ -1,5 +1,3 @@
-<img src="http://o-js.com/icon-180x180.png" width="90" height="90">
-
 # Documentation
 
 - [o.Class](wiki/o.Class)
