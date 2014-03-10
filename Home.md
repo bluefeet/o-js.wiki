@@ -1,12 +1,11 @@
+# Resources
 
-# Documentation
-
-- [o.Class](wiki/o.Class)
-- [o.Trait](wiki/o.Trait)
-- [o.Attribute](wiki/o.Attribute)
-- [o.Type](wiki/o.Type)
-- [Types](wiki/Types)
-- [Plumbing](wiki/Plumbing)
+- [o.Class Docs](wiki/o.Class)
+- [o.Trait Docs](wiki/o.Trait)
+- [o.Attribute Docs](wiki/o.Attribute)
+- [o.Type Docs](wiki/o.Type)
+- [Types Docs](wiki/Types)
+- [Plumbing Docs](wiki/Plumbing)
 - [Best Practices](wiki/Best-Practices)
 - [Media](wiki/Media)
 - [The o-js.com Site](http://o-js.com)
