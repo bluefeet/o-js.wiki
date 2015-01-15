@@ -15,6 +15,7 @@ defined
         stringPrimitive
         stringObject
         nonEmptyString
+        identifier
     number
         numberPrimitive
         numberObject
