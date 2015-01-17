@@ -1,1 +1,1 @@
-This document has been moved to [https://github.com/bluefeet/o-js/blob/master/doc/o-Attribute.md]().
+This document has been [moved](https://github.com/bluefeet/o-js/blob/master/doc/o-Attribute.md).
