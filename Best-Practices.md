@@ -1,1 +1,1 @@
-.
+This document has been [moved](https://github.com/bluefeet/o-js/blob/master/doc/Overview.md).
